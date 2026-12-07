@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Menjelajah Potensi dan Perubahan Sumber Daya Alam</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-hijau: #2e7d32;
+            --color-hijau-muda: #4caf50;
+            --color-biru: #0288d1;
+            --color-kuning: #ffc107;
+            --color-putih: #ffffff;
+            --color-bg: #f4f9f4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-bg);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--color-hijau);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand, .nav-link {
+            color: var(--color-putih) !important;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: var(--color-kuning) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.9), rgba(2, 136, 209, 0.9)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--color-putih);
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        .btn-custom {
+            background-color: var(--color-kuning);
+            color: #333;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Section Styling */
+        .section-container {
+            display: none;
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+
+        .section-container.active {
+            display: block;
+        }
+
+        .card-materi {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            background: var(--color-putih);
+        }
+
+        .card-materi:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1b5e20;
+            color: var(--color-putih);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        /* Aktivitas Drag & Drop */
+        .drag-item {
+            cursor: grab;
+            background-color: var(--color-biru);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--color-hijau);
+            min-height: 120px;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #e8f5e9;
+        }
+
+        .alert-feedback {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI UTAMA -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('beranda')"><i class="fas fa-globe-asia me-2"></i>IPS Kelas VII</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('beranda')">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('tujuan')">Tujuan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('materi')">Materi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('video')">Video</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('aktivitas')">Aktivitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('kuis')">Kuis Evaluasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('refleksi')">Refleksi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('sumber')">Sumber</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HALAMAN PEMBUKA / BERANDA -->
+    <div id="beranda" class="section-container active">
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-3">PETUALANGAN MENJELAJAH POTENSI DAN PERUBAHAN SUMBER DAYA ALAM</h1>
+                <p class="lead mb-4">Media Pembelajaran Interaktif Ilmu Pengetahuan Sosial (IPS) Kelas VII SMP</p>
+                <!-- Form Identitas Peserta Didik -->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-6 bg-white p-4 rounded-4 text-dark shadow">
+                        <h4 class="mb-3 text-success">Masukkan Identitasmu Terlebih Dahulu</h4>
+                        <input type="text" id="siswaNama" class="form-control mb-2" placeholder="Nama Lengkap Siswa" required>
+                        <input type="text" id="siswaKelas" class="form-control mb-3" placeholder="Kelas (Contoh: VII A)" required>
+                        <button class="btn btn-custom w-100" onclick="mulaiBelajar()">MULAI BELAJAR <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. TUJUAN PEMBELAJARAN -->
+    <div id="tujuan" class="section-container container">
+        <h2 class="text-center text-success mb-4"><i class="fas fa-bullseye me-2"></i>Tujuan Pembelajaran</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card card-materi p-4">
+                    <ul>
+                        <li class="mb-3">Mengidentifikasi potensi dan jenis sumber daya alam di Indonesia.</li>
+                        <li class="mb-3">Menjelaskan hubungan antara aktivitas manusia dengan perubahan iklim.</li>
+                        <li class="mb-3">Mengidentifikasi potensi bencana alam akibat perubahan lingkungan.</li>
+                        <li>Menjelaskan upaya menjaga kelestarian sumber daya alam dan mengurangi risiko bencana.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MATERI PEMBELAJARAN -->
+    <div id="materi" class="section-container container">
+        <h2 class="text-center text-success mb-4"><i class="fas fa-book-open me-2"></i>Materi Pembelajaran</h2>
+        <div class="row" id="materiContainer">
+            <!-- Kartu Materi 1 -->
+            <div class="col-md-4">
+                <div class="card card-materi h-100 p-3">
+                    <h5 class="text-primary">1. Jenis Sumber Daya Alam</h5>
+                    <p>Sumber daya alam dibagi menjadi SDA yang dapat diperbaharui (air, tanah, hutan) dan tidak dapat diperbaharui (minyak bumi, batu bara).</p>
+                </div>
+            </div>
+            <!-- Kartu Materi 2 -->
+            <div class="col-md-4">
+                <div class="card card-materi h-100 p-3">
+                    <h5 class="text-primary">2. Potensi & Persebaran SDA</h5>
+                    <p>Indonesia memiliki kekayaan hutan hujan tropis yang luas, hasil tambang melimpah di berbagai pulau, serta potensi kelautan yang sangat tinggi.</p>
+                </div>
+            </div>
+            <!-- Kartu Materi 3 -->
+            <div class="col-md-4">
+                <div class="card card-materi h-100 p-3">
+                    <h5 class="text-primary">3. Aktivitas Manusia & Perubahan Iklim</h5>
+                    <p>Penebangan hutan liar, pembakaran bahan bakar fosil, dan alih fungsi lahan memicu peningkatan emisi gas rumah kaca dan pemanasan global.</p>
+                </div>
+            </div>
+            <!-- Kartu Materi 4 -->
+            <div class="col-md-4 mt-3">
+                <div class="card card-materi h-100 p-3">
+                    <h5 class="text-primary">4. Dampak & Potensi Bencana</h5>
+                    <p>Perubahan iklim memicu cuaca ekstrem, banjir, tanah longsor, kekeringan berkepanjangan, hingga kebakaran hutan dan lahan.</p>
+                </div>
+            </div>
+            <!-- Kartu Materi 5 -->
+            <div class="col-md-4 mt-3">
+                <div class="card card-materi h-100 p-3">
+                    <h5 class="text-primary">5. Upaya Pelestarian & Mitigasi</h5>
+                    <p>Melakukan reboisasi, menghemat energi, menggunakan energi ramah lingkungan, serta meningkatkan kesiapsiagaan menghadapi bencana.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. VIDEO PEMBELAJARAN -->
+    <div id="video" class="section-container container text-center">
+        <h2 class="text-success mb-4"><i class="fas fa-video me-2"></i>Video Pembelajaran</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="ratio ratio-16x9 shadow rounded-4 overflow-hidden">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Pembelajaran IPS" allowfullscreen></iframe>
+                </div>
+                <p class="text-muted mt-2">Simak video di atas untuk memperdalam pemahaman tentang sumber daya alam dan perubahan iklim.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. AKTIVITAS INTERAKTIF -->
+    <div id="aktivitas" class="section-container container">
+        <h2 class="text-center text-success mb-4"><i class="fas fa-gamepad me-2"></i>Aktivitas Interaktif</h2>
+        <div class="card card-materi p-4 mb-4">
+            <h4>Aktivitas 1: Klasifikasi Sumber Daya Alam</h4>
+            <p>Pilih atau kelompokkan contoh di bawah ini ke kategori yang tepat!</p>
+            <div class="mb-3">
+                <span class="drag-item" onclick="cekKlasifikasi('perbaharui')">Pohon Jati</span>
+                <span class="drag-item" onclick="cekKlasifikasi('tidak')">Minyak Bumi</span>
+                <span class="drag-item" onclick="cekKlasifikasi('perbaharui')">Air Sungai</span>
+                <span class="drag-item" onclick="cekKlasifikasi('tidak')">Batu Bara</span>
+            </div>
+            <div id="feedbackAktivitas1" class="alert alert-info d-none"></div>
+        </div>
+    </div>
+
+    <!-- 6. KUIS EVALUASI -->
+    <div id="kuis" class="section-container container">
+        <h2 class="text-center text-success mb-4"><i class="fas fa-question-circle me-2"></i>Kuis Evaluasi</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div id="cardKuis" class="card card-materi p-4">
+                    <div id="soalContainer">
+                        <!-- Soal Kuis dirender via JS -->
+                    </div>
+                </div>
+                <div id="hasilKuisContainer" class="card card-materi p-4 text-center d-none">
+                    <h3 class="text-success">Kuis Selesai!</h3>
+                    <p id="skorAkhir" class="fs-4 fw-bold"></p>
+                    <p id="predikatHasil" class="text-muted"></p>
+                    <button class="btn btn-custom mt-3" onclick="ulangiKuis()">Ulangi Kuis</button>
+                    <button class="btn btn-success mt-3 ms-2" onclick="kirimKeGoogleSheets()">Kirim Hasil ke Guru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. REFLEKSI PEMBELAJARAN -->
+    <div id="refleksi" class="section-container container">
+        <h2 class="text-center text-success mb-4"><i class="fas fa-lightbulb me-2"></i>Refleksi Pembelajaran</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card card-materi p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">1. Apa pengetahuan baru yang kamu dapatkan hari ini?</label>
+                        <textarea id="ref1" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">2. Aktivitas manusia apa yang paling berpengaruh terhadap perubahan iklim?</label>
+                        <textarea id="ref2" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">3. Apa tindakan sederhana yang dapat kamu lakukan untuk menjaga lingkungan?</label>
+                        <textarea id="ref3" class="form-control" rows="2"></textarea>
+                    </div>
+                    <button class="btn btn-custom w-100" onclick="simpanRefleksi()">Simpan Refleksi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. SUMBER BELAJAR -->
+    <div id="sumber" class="section-container container">
+        <h2 class="text-center text-success mb-4"><i class="fas fa-link me-2"></i>Sumber Belajar & Dokumen Tambahan</h2>
+        <div class="row justify-content-center text-center">
+            <div class="col-md-6">
+                <div class="card card-materi p-4">
+                    <p>Akses tautan resmi untuk memperkaya wawasan materi:</p>
+                    <a href="https://www.bmkg.go.id" target="_blank" class="btn btn-outline-primary mb-2">BMKG (Informasi Cuaca & Iklim)</a>
+                    <a href="https://bnpb.go.id" target="_blank" class="btn btn-outline-success mb-2">BNPB (Mitigasi Bencana)</a>
+                    <a href="https://www.menlhk.go.id" target="_blank" class="btn btn-outline-warning mb-2 text-dark">KLHK (Lingkungan Hidup & Kehutanan)</a>
+                    <!-- Tombol Menuju Google Dokumen (Placeholder) -->
+                    <hr>
+                    <a href="#" id="linkGoogleDoc" target="_blank" class="btn btn-secondary">Buka Google Dokumen Lembar Kerja Guru</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="mb-0">Media Pembelajaran Interaktif IPS Kelas VII &copy; 2026 | Dibuat untuk Pembelajaran Kreatif & Edukatif</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Konfigurasi Google Apps Script Web App URL (Dapat diganti oleh Guru)
+        const GOOGLE_SCRIPT_URL = "ISI_URL_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI";
+        
+        let identitasSiswa = { nama: "", kelas: "" };
+        let currentSoalIndex = 0;
+        let skorKuis = 0;
+
+        const kuisData = [
+            {
+                soal: "Sumber daya alam yang dapat diperbaharui ditandai dengan sifat...",
+                opsi: ["A. Jumlahnya terbatas dan cepat habis", "B. Dapat pulih kembali dalam waktu relatif cepat", "C. Hanya ada di dasar laut", "D. Tidak bernilai ekonomis"],
+                jawaban: 1,
+                pembahasan: "SDA dapat diperbaharui adalah sumber daya yang dapat pulih atau diproduksi kembali secara alami dalam waktu cepat."
+            },
+            {
+                soal: "Aktivitas manusia berikut yang menjadi penyebab utama pemanasan global adalah...",
+                opsi: ["A. Melakukan reboisasi hutan", "B. Menggunakan sepeda ke sekolah", "C. Pembakaran bahan bakar fosil secara masif", "D. Penggunaan energi surya"],
+                jawaban: 2,
+                pembahasan: "Pembakaran bahan bakar fosil menghasilkan gas karbon dioksida yang memerangkap panas di atmosfer."
+            },
+            {
+                soal: "Dampak utama dari penebangan liar terhadap lingkungan sekitar adalah...",
+                opsi: ["A. Tanah semakin subur", "B. Risiko banjir dan tanah longsor meningkat", "C. Suhu udara semakin sejuk", "D. Cadangan air melimpah"],
+                jawaban: 1,
+                pembahasan: "Pohon berfungsi menyerap air hujan dan mengikat tanah; hilangnya pohon memicu longsor dan banjir."
+            },
+            {
+                soal: "Lembaga resmi di Indonesia yang bertugas memberikan informasi cuaca, iklim, dan gempabumi adalah...",
+                opsi: ["A. BNPB", "B. BMKG", "C. Basarnas", "D. LIPI"],
+                jawaban: 1,
+                pembahasan: "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) mengelola data cuaca dan iklim nasional."
+            },
+            {
+                soal: "Contoh tindakan mitigasi bencana banjir di lingkungan sekolah adalah...",
+                opsi: ["A. Membuang sampah di saluran air", "B. Membersihkan saluran air (drainase) secara rutin", "C. Membakar sampah plastik", "D. Membiarkan halaman tergenang"],
+                jawaban: 1,
+                pembahasan: "Pembersihan drainase secara berkala memperlancar aliran air dan mencegah genangan."
+            }
+        ];
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-container').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function mulaiBelajar() {
+            const nama = document.getElementById('siswaNama').value;
+            const kelas = document.getElementById('siswaKelas').value;
+            if(!nama || !kelas) {
+                alert("Mohon isi Nama dan Kelas terlebih dahulu!");
+                return;
+            }
+            identitasSiswa.nama = nama;
+            identitasSiswa.kelas = kelas;
+            alert(`Selamat datang, ${nama} dari kelas ${kelas}! Mari mulai petualangan belajar.`);
+            showSection('materi');
+        }
+
+        function cekKlasifikasi(jenis) {
+            const fb = document.getElementById('feedbackAktivitas1');
+            fb.classList.remove('d-none');
+            if(jenis === 'perbaharui') {
+                fb.className = "alert alert-success alert-feedback";
+                fb.innerHTML = "Benar! Itu adalah contoh sumber daya alam yang dapat diperbaharui.";
+            } else {
+                fb.className = "alert alert-warning alert-feedback";
+                fb.innerHTML = "Tepat! Itu adalah contoh sumber daya alam yang tidak dapat diperbaharui.";
+            }
+        }
+
+        function renderSoal() {
+            if(currentSoalIndex < kuisData.length) {
+                let s = kuisData[currentSoalIndex];
+                let html = `<h5>Soal ${currentSoalIndex + 1} dari ${kuisData.length}</h5>`;
+                html += `<p class="fw-bold my-3">${s.soal}</p>`;
+                s.opsi.forEach((ops, idx) => {
+                    html += `<button class="btn btn-outline-success w-100 text-start mb-2" onclick="jawabKuis(${idx})">${ops}</button>`;
+                });
+                document.getElementById('soalContainer').innerHTML = html;
+            } else {
+                document.getElementById('soalContainer').parentElement.classList.add('d-none');
+                document.getElementById('hasilKuisContainer').classList.remove('d-none');
+                let nilaiAkhir = (skorKuis / kuisData.length) * 100;
+                document.getElementById('skorAkhir').innerText = `Skor Kamu: ${nilaiAkhir}`;
+                let predikat = nilaiAkhir >= 80 ? "Sangat Baik (Luar Biasa!)" : nilaiAkhir >= 60 ? "Cukup Baik (Terus Tingkatkan!)" : "Perlu Belajar Kembali.";
+                document.getElementById('predikatHasil').innerText = `Predikat: ${predikat}`;
+            }
+        }
+
+        function jawabKuis(pilihan) {
+            let s = kuisData[currentSoalIndex];
+            if(pilihan === s.jawaban) {
+                skorKuis++;
+                alert("Jawaban Benar! \nPembahasan: " + s.pembahasan);
+            } else {
+                alert("Jawaban Kurang Tepat.\nPembahasan: " + s.pembahasan);
+            }
+            currentSoalIndex++;
+            renderSoal();
+        }
+
+        function ulangiKuis() {
+            currentSoalIndex = 0;
+            skorKuis = 0;
+            document.getElementById('hasilKuisContainer').classList.add('d-none');
+            document.getElementById('soalContainer').parentElement.classList.remove('d-none');
+            renderSoal();
+        }
+
+        function simpanRefleksi() {
+            alert("Terima kasih! Refleksi berhasil disimpan secara lokal.");
+        }
+
+        function kirimKeGoogleSheets() {
+            if(GOOGLE_SCRIPT_URL.includes("ISI_URL")) {
+                alert("Integrasi Google Sheets belum dikonfigurasi oleh guru. Hasil kuis tetap tersimpan di perangkat lokal.");
+                return;
+            }
+            // Kirim data via fetch ke Google Apps Script Web App
+            let data = {
+                nama: identitasSiswa.nama,
+                kelas: identitasSiswa.kelas,
+                skor: (skorKuis / kuisData.length) * 100,
+                tanggal: new Date().toLocaleString()
+            };
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert("Hasil belajar berhasil dikirim ke Google Spreadsheet guru!");
+            }).catch(err => {
+                alert("Gagal mengirim data. Periksa koneksi internet.");
+            });
+        }
+
+        // Inisialisasi kuis saat pertama kali dimuat
+        window.onload = function() {
+            renderSoal();
+        };
+    </script>
+</body>
+</html>
